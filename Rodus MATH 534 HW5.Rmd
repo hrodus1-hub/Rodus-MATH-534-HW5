@@ -1,0 +1,37 @@
+---
+title: "Rodus MATH 534 HW5"
+author: "Harry Rodus"
+date: "2025-10-06"
+output:
+  github_document: https://github.com/hrodus1-hub/Rodus-Math-534-HW5.git
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+### 3: [Exercise: to complete] Examining data completeness
+
+# load the libraries we will need in this document
+install.packages(tidyverse)
+library(tidyverse)
+library(naniar)
+
+```{r}
+set.seed(45219)
+organs_original |>
+  group_by(COUNTRY) |>
+  summarise(rows = n()) |>
+  sample_n(20)
+```
+
+```{r}
+organs_original |>
+  group_by(REPORTYEAR) |>
+  summarise(n = n()) |>
+  ggplot() +
+  geom_col(aes(x = REPORTYEAR, y = n)) 
+```
+
+### Due to the number of missing values after the year 2014 when looking at Total Actual DD, the data is unable to be completed after that year. This can be further seen by how the number of rows each year is greater than the number of missing values for Total Actual DD each year.
